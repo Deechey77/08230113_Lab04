@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #d697d6;
+      color: #333;
+    }
+    header {
+      background-color: #2563eb;
+      color: white;
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+    nav {
+      background: #1e3a8a;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 0.8rem 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #93c5fd;
+    }
+    .container {
+      width: 80%;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 2rem;
+      /* stack content vertically on this page so the image appears under the text */
+      display: block;
+    }
+    img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #3b82f6;
+    }
+    .details {
+      flex: 1;
+    }
+    .details h2 {
+      color: #1e40af;
+      margin-bottom: 0.5rem;
+    }
+    .details p {
+      line-height: 1.6;
+    }
+    .about-image img {
+      display: block;
+      margin: 1.5rem 0 0;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 0; /* full-size image shouldn't be rounded */
+      border: none;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #1e3a8a;
+      color: white;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>About Me</header>
+
+  {% load static %}
+  <nav>
+    <a href="{% url 'index' %}">Home</a>
+    <a href="{% url 'about_me' %}">About Me</a>
+  </nav>
+  <div class="container">
+    {% if about %}
+      <div class="details">
+        <h2>{{ about.name }}</h2>
+        <h4>{{ about.short_intro }}</h4>
+        <p>{{ about.description }}</p>
+      </div>
+      <!-- About image placed under details and full-width like the index page -->
+      <div class="about-image">
+        {% if about.profile_image %}
+          <img src="{{ about.profile_image.url }}" alt="{{ about.name }}">
+        {% else %}
+          {# fallback to static About.png if no uploaded image is present #}
+          <img src="{% static 'images/About.png' %}" alt="{{ about.name }}">
+        {% endif %}
+      </div>
+    {% else %}
+      <p>No information available yet. Please add it in the admin panel.</p>
+    {% endif %}
+  </div>
+
+  <footer>
+    {% if about %}
+      © {{ now|date:"Y" }} {{ about.name }}
+    {% else %}
+      © {{ now|date:"Y" }} My Portfolio
+    {% endif %}
+  </footer>
+</body>
+</html>

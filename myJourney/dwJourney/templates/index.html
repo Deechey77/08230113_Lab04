@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Learning Journey - PRG Module</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #ddd18f;
+      color: #333;
+    }
+    header {
+      background-color: #2563eb;
+      color: white;
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+    nav {
+      background: #1e3a8a;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 0.8rem 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #93c5fd;
+    }
+    .container {
+      width: 80%;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 2rem;
+    }
+    .journey {
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 1rem;
+    }
+    .journey h2 {
+      color: #1e40af;
+    }
+    .index-image img {
+      display: block;
+      margin: 1.5rem 0 0; /* separate from content */
+      width: 100%;       /* make the image fill the container width */
+      max-width: 100%;
+      height: auto;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #1e3a8a;
+      color: white;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>My Learning Journey - PRG Module</header>
+
+  {% load static %}
+  <nav>
+    <a href="{% url 'index' %}">Home</a>
+    <a href="{% url 'about_me' %}">About Me</a>
+  </nav>
+
+
+  <div class="container">
+    {% for item in journey %}
+      <div class="journey">
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+        <small><em>Added on: {{ item.date_added|date:"F j, Y" }}</em></small>
+      </div>
+    {% empty %}
+      <p>No learning journey data available yet. Please add some in the admin panel.</p>
+    {% endfor %}
+    <!-- Index image placed under the journey descriptions and centered -->
+    <div class="index-image">
+      <img src="{% static 'images/Index.png' %}" alt="Description of Image">
+    </div>
+  </div>
+
+  <footer>
+    {% if about %}
+      © {{ now|date:"Y" }} {{ about.name }} | My PRG Module Journey
+    {% else %}
+      © {{ now|date:"Y" }} My PRG Module Journey
+    {% endif %}
+  </footer>
+</body>
+</html>
