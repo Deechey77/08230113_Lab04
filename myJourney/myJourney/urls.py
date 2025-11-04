@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from django.views.generic import RedirectView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -27,3 +28,11 @@ urlpatterns = [
 if settings.DEBUG:
     # serve user-uploaded media files during development
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+# Convenience redirects: some users navigate to nested admin paths like /about/admin
+# which produce a 404 because admin is mounted at /admin/. Add short redirects so
+# common mistaken URLs go to the real admin page.
+urlpatterns += [
+    path('about/admin', RedirectView.as_view(url='/admin/', permanent=False)),
+    path('about/admin/', RedirectView.as_view(url='/admin/', permanent=False)),
+]
